@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名侦探柯南 - 案件档案馆</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+
+    <style>
+
+
+
+    /* 导航栏 */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    padding: 15px 0;
+    transition: var(--transition-normal);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--secondary-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-main {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary-blue);
+    letter-spacing: 1px;
+}
+
+.logo-sub {
+    font-size: 12px;
+    color: var(--secondary-blue);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: var(--dark-gray);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: var(--transition-normal);
+    position: relative;
+}
+
+.nav-link i {
+    font-size: 20px;
+    transition: var(--transition-normal);
+}
+
+.nav-link.active {
+    color: var(--primary-blue);
+    background: var(--light-blue);
+}
+
+.nav-link.active i {
+    color: var(--secondary-blue);
+}
+
+.nav-link:hover {
+    color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+.nav-link:hover i {
+    color: var(--secondary-blue);
+    transform: scale(1.1);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+}
+
+.toggle-icon {
+    width: 100%;
+    height: 100%;
+    background: var(--light-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--secondary-blue);
+    transition: var(--transition-normal);
+    border: 1px solid var(--light-blue);
+}
+
+.toggle-icon:hover {
+    background: var(--secondary-blue);
+    color: var(--white);
+    transform: rotate(15deg);
+    box-shadow: var(--shadow-md);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background: var(--primary-blue);
+    border-radius: 3px;
+    transition: var(--transition-normal);
+}
+
+.hamburger:hover span {
+    background: var(--secondary-blue);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 卡片播放按钮样式 */
+.play-overlay-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.movie-card:hover .play-overlay-card {
+    opacity: 1;
+}
+
+.play-btn-card {
+    background: var(--secondary-blue);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    box-shadow: var(--shadow-md);
+}
+
+.play-btn-card:hover {
+    background: var(--primary-blue);
+    transform: scale(1.05);
+}
+
+.play-btn-card i {
+    font-size: 20px;
+}
+
+.watch-btn-card {
+    background: var(--light-blue);
+    color: var(--secondary-blue);
+    border: 1px solid var(--secondary-blue);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: var(--transition-normal);
+}
+
+.watch-btn-card:hover {
+    background: var(--secondary-blue);
+    color: var(--white);
+}
+
+
+
+
+.mini-audio-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a6fa5, #1e3a8a);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(74, 111, 165, 0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-audio-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 8px 25px rgba(74, 111, 165, 0.6);
+}
+
+.mini-audio-btn.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 111, 165, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(74, 111, 165, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 111, 165, 0); }
+}
+
+.music-icon {
+    position: relative;
+}
+
+.music-note {
+    position: absolute;
+    font-size: 12px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.mini-audio-btn.playing .note1 {
+    animation: floatNote1 2s infinite;
+}
+
+.mini-audio-btn.playing .note2 {
+    animation: floatNote2 2s infinite 0.5s;
+}
+
+@keyframes floatNote1 {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) rotate(360deg);
+    }
+}
+
+@keyframes floatNote2 {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-40px) rotate(-360deg);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #3B82F6;
+            --light-blue: #60A5FA;
+            --accent-red: #DC2626;
+            --accent-yellow: #FBBF24;
+            --bg-light: #F0F9FF;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --card-white: #FFFFFF;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--accent-yellow);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .logo span {
+            color: var(--accent-yellow);
+        }
+        
+        /* 主标题区域 */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            flex: 1;
+        }
+        
+        .hero h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-red);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .hero-image {
+            flex: 0 0 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .conan-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+            border: 5px solid white;
+            transform: rotate(3deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .conan-img:hover {
+            transform: rotate(0deg);
+        }
+        
+        /* 控制面板 */
+        .control-panel {
+            background-color: var(--card-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.08);
+        }
+        
+        .control-panel h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tag.all {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+        
+        .tag.classic {
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+        }
+        
+        .tag.main-story {
+            background-color: var(--accent-red);
+            color: white;
+        }
+        
+        .tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tag.active {
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* 案件网格 */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .case-card {
+            background-color: var(--card-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary-blue);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(30, 58, 138, 0.15);
+        }
+        
+        .case-card.classic {
+            border-top-color: var(--accent-yellow);
+        }
+        
+        .case-card.main-story {
+            border-top-color: var(--accent-red);
+        }
+        
+        .case-header {
+            padding: 1.2rem 1.2rem 0.8rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .case-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .case-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .case-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .case-tag.classic {
+            background-color: rgba(251, 191, 36, 0.2);
+            color: #B45309;
+        }
+        
+        .case-tag.main-story {
+            background-color: rgba(220, 38, 38, 0.15);
+            color: var(--accent-red);
+        }
+        
+        .case-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+        }
+        
+        .case-info-item {
+            display: flex;
+            margin-bottom: 0.8rem;
+        }
+        
+        .case-info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-icon {
+            color: var(--secondary-blue);
+            width: 24px;
+            font-size: 1.1rem;
+            margin-right: 10px;
+        }
+        
+        .case-details-btn {
+            display: block;
+            width: 100%;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--secondary-blue);
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            border: none;
+        }
+        
+        .case-details-btn:hover {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        /* 案件详情面板 */
+        .case-detail-panel {
+            background-color: var(--card-white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15);
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .case-detail-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        
+        .detail-title {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .close-detail {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-detail:hover {
+            color: var(--accent-red);
+            transform: scale(1.1);
+        }
+        
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .case-screenshot {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--light-blue);
+        }
+        
+        .case-description {
+            line-height: 1.8;
+        }
+        
+        .case-description h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-blue);
+            display: inline-block;
+        }
+        
+        .case-description p {
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+        }
+        
+        .case-description p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .conan-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .hero h2:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .hero-image {
+                flex: 0 0 auto;
+                order: -1;
+            }
+            
+            .conan-img {
+                max-width: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #B45309;
+        }
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+
+ <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                
+                <div class="logo-text">
+                  
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active" data-text="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+              
+                </a>
+            </div>
+            
+          
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- 头部 -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h1>名侦探<span>柯南</span> - 案件档案馆</h1>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">精选案件</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">经典必看</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">主线必追</div>
+                </div>
+            </div>
+        </div>
+    </header>
+         <button class="mini-audio-btn" id="miniAudioBtn" aria-label="背景音乐控制">
+    <div class="music-icon">
+        <i class="fas fa-music"></i>
+        <div class="music-note note1">♪</div>
+        <div class="music-note note2">♫</div>
+    </div>
+   
+</button>
+
+<audio id="backgroundAudio" loop preload="metadata">
+    <source src="./音频/案件.mp3" type="audio/mpeg">
+    您的浏览器不支持音频播放
+</audio>
+
+    
+    <!-- 主标题区域 -->
+    <section class="hero container">
+        <div class="hero-content">
+            <h2>真相只有一个！</h2>
+            <p>这里是名侦探柯南案件档案馆，精选了动画中最经典的15个案件。每个案件包含详细解析和代表性剧照。标记"经典必看"的案件展现了柯南的推理精髓，而"主线必追"的案件则推动着整个故事的发展，揭示了黑衣组织的秘密。</p>
+            <p>通过这个档案馆，你可以深入了解柯南世界的精彩案件，体验侦探解谜的乐趣，感受角色之间的情感羁绊。</p>
+        </div>
+        <div class="hero-image">
+            <!-- 在这里替换柯南图片 -->
+            <!-- 将下面的图片地址替换为您想要的柯南图片 -->
+            <img src="./图片/经典案件柯南.webp" alt="江户川柯南" class="conan-img">
+        </div>
+    </section>
+    
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <h3>案件筛选</h3>
+            <div class="filter-tags">
+                <div class="tag all active" data-filter="all">全部案件</div>
+                <div class="tag classic" data-filter="classic">经典必看</div>
+                <div class="tag main-story" data-filter="main-story">主线必追</div>
+            </div>
+        </div>
+        
+        <!-- 案件网格 -->
+        <div class="cases-grid" id="casesGrid">
+            <!-- 案件卡片将通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- 案件详情面板 -->
+        <div class="case-detail-panel" id="caseDetailPanel">
+            <!-- 详情内容将通过JavaScript动态生成 -->
+        </div>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container footer-content">
+            <p class="conan-quote">"福尔摩斯曾经说过:在排除所有不可能之后，剩下的无论多么不可思议，那就是真相！" —— 江户川柯南</p>
+        </div>
+    </footer>
+    
+    <script>
+
+
+
+
+
+    // 等待DOM完全加载
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化导航
+    initNavigation();
+    
+    // 初始化页面切换
+    initPageTransitions();
+    
+    // 初始化角色卡片交互
+    initCharacterCards();
+    
+    // 初始化统计数据动画
+    initStatsCounter();
+    
+    // 初始化剧场版滑块
+    initMovieSlider();
+    
+    // 初始化返回顶部按钮
+    initBackToTop();
+    
+    // 初始化主题切换
+    initThemeToggle();
+    
+    // 页面加载动画
+    setTimeout(() => {
+        document.body.classList.add('loaded');
+    }, 500);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // 案件数据库（15个精选案件，优先经典和主线剧情）
+        const casesDatabase = [
+            {
+                id: 1,
+                title: "云霄飞车杀人事件",
+                episode: "第1集",
+                location: "多罗碧加乐园",
+                method: "利用云霄飞车的速度和钢琴线割下受害者头颅",
+                keyClues: ["珍珠项链散落", "凶手练习体操", "钢琴线痕迹"],
+                tags: ["classic", "main-story"],
+                year: "1996",
+                description: "作为系列的开篇之作，这个案件奠定了《名侦探柯南》的核心基调。体操选手利用珍珠项链和钢琴线在云霄飞车上完成的完美犯罪，展现了早期柯南案件中典型的物理诡计。但真正让这一集载入史册的是后半段：工藤新一跟踪黑衣组织成员时被灌下APTX4869，身体缩小为小学生江户川柯南。从这一刻起，高中生侦探的辉煌时代结束，戴眼镜的小学生侦探的传奇正式开始。阿笠博士的登场、毛利侦探事务所的设立，所有主要设定都在这一集中完成。",
+                // 在这里替换案件1的剧照地址
+                screenshot: "./图片/云霄飞车.jpg"
+            },
+            {
+                id: 2,
+                title: "钢琴奏鸣曲《月光》杀人事件",
+                episode: "第11-12集",
+                location: "月影岛",
+                method: "利用钢琴奏鸣曲制造连续杀人",
+                keyClues: ["乐谱暗号", "月光的含义", "十二年前火灾"],
+                tags: ["classic"],
+                year: "1996",
+                description: "这是柯南系列中艺术性最高的案件之一，将古典音乐与连环谋杀完美结合。贝多芬的《月光奏鸣曲》不仅是案件的背景音乐，更是解密的关键线索。月影岛上的连续杀人事件，每一桩都与钢琴曲的旋律节奏相呼应，营造出诗意的恐怖氛围。案件的真正震撼之处在于凶手的动机——为十二年前被冤枉致死的父亲复仇。当麻生成实医生在火海中弹奏《月光》最终章时，那份悲壮与绝望让柯南（新一）首次对自己的侦探身份产生质疑，那句'侦探把凶手逼上绝路与杀人犯有什么区别'的台词，成为整个系列中最深刻的人性拷问。",
+                // 在这里替换案件2的剧照地址
+                screenshot: "./图片/钢琴奏鸣曲月光.webp"
+            },
+            {
+                id: 3,
+                title: "外交官杀人事件",
+                episode: "第48-49集",
+                location: "外交官宅邸",
+                method: "利用密室和毒针",
+                keyClues: ["密室构造", "窗户锁状态", "安眠药"],
+                tags: ["main-story"],
+                year: "1997",
+                description: "这是关西高中生侦探服部平次的初登场，也是柯南系列'双侦探'模式的开端。平次与新一的推理对决展现了东西方侦探风格差异：关西的热情奔放与关东的冷静严谨。案件本身是一个经典的密室谜题，但真正让粉丝铭记的是柯南因误服白干酒而首次短暂变回工藤新一。虽然只有短短几分钟，但这给了小兰希望，也为后续的解药研发提供了重要线索。平次在此案后成为柯南最可靠的盟友之一，两人亦敌亦友的关系为系列增添了丰富的戏剧性。",
+                // 在这里替换案件3的剧照地址
+                screenshot: "./图片/外交官杀人事件.avif"
+            },
+            {
+                id: 4,
+                title: "图书馆杀人事件",
+                episode: "第50集",
+                location: "米花图书馆",
+                method: "将尸体藏在电梯顶部",
+                keyClues: ["电梯异常重量", "馆长异常行为", "失踪的毒品"],
+                tags: ["classic"],
+                year: "1997",
+                description: "如果说《月光奏鸣曲》是诗意的恐怖，那么图书馆事件就是纯粹的惊悚。深夜空无一人的图书馆，少年侦探团无意中卷入贩毒与谋杀，电梯顶部藏尸的设计简单却令人毛骨悚然。津川秀治馆长在黑暗中出现时的那双血红色眼睛，成为了无数观众的童年阴影。这个案件的成功在于氛围营造：闭馆后的寂静、突然响起的电梯声、馆长诡异的行为，每一步都在积累恐怖感。柯南在此案中展现了超出年龄的勇气，而少年侦探团的团结也让他们从'拖油瓶'开始向真正的助手转变。",
+                // 在这里替换案件4的剧照地址
+                screenshot: "./图片/图书馆杀人事件.jpg"
+            },
+            {
+                id: 5,
+                title: "蓝色古堡探索事件",
+                episode: "第136-137集",
+                location: "蓝色古堡",
+                method: "伪装成老太婆连续作案",
+                keyClues: ["古堡密道", "失踪的宝藏", "肖像画异常"],
+                tags: ["classic"],
+                year: "1999",
+                description: "少年侦探团的冒险巅峰之作。蓝色古堡系列完美融合了密室、密道、寻宝、伪装等多种推理元素。案件最精彩的部分是密道系统的设计——整个古堡如同一个巨大的立体迷宫，每个房间都暗藏玄机。凶手为了守护'宝藏'的秘密，不惜毁容并伪装成老太婆数十年，这种执念令人震撼。步美、光彦和元太在此案中真正成长：步美的细心发现了密道入口，光彦的智慧解开了部分谜题，元太的勇气在关键时刻保护了同伴。阿笠博士的冷谜语和灰原哀的冷静分析也为案件增添了色彩。",
+                // 在这里替换案件5的剧照地址
+                screenshot: "./图片/蓝色古堡.avif"
+            },
+            {
+                id: 6,
+                title: "与黑衣组织的再会",
+                episode: "第176-178集",
+                location: "杯户城市饭店",
+                method: "毒杀与狙击",
+                keyClues: ["APTX4869", "皮斯科的身份", "灰原哀的过去"],
+                tags: ["main-story"],
+                year: "1999",
+                description: "灰原哀（宫野志保）登场后首次与组织正面交锋，也是琴酒展现冷酷无情一面的关键篇章。组织元老皮斯科在执行任务时意外发现灰原的真实身份，却因此招来杀身之祸。案件揭示了APTX4869的更多秘密，包括组织对药物的重视程度以及琴酒清理门户的果断。灰原在壁炉中留下的头发成为关键证据，展现了她的智慧与冷静。最令人印象深刻的是琴酒对皮斯科说的那句'你可以死了'，没有任何犹豫，体现了组织成员之间的冷漠关系。这个案件也为后续灰原与柯南的信任关系奠定了基础。",
+                // 在这里替换案件6的剧照地址
+                screenshot: "./图片/与黑衣组织的再会.jpg"
+            },
+            {
+                id: 7,
+                title: "危命的复活系列",
+                episode: "第188-193集",
+                location: "帝丹高中、医院",
+                method: "多种手法（毒药、刺杀等）",
+                keyClues: ["新一短暂恢复", "小兰的怀疑", "灰原的解药"],
+                tags: ["main-story"],
+                year: "2000",
+                description: "这是新兰感情线的重要里程碑。工藤新一服用灰原制作的临时解药后短暂恢复，却恰逢学园祭话剧演出。在舞台上，新一一边推理一边演戏，那句'我爱你，比世界上任何人都爱你'的台词，既是对白也是真心的告白。然而药效短暂，新一再次变回柯南，小兰的怀疑达到顶点。系列中还穿插了灰原为柯南挡子弹的感人场景，以及新一在医院中与组织成员的惊险对决。这个系列巧妙地将主线推进、感情发展和案件推理结合在一起，是多线叙事的典范。",
+                // 在这里替换案件7的剧照地址
+                screenshot: "./图片/危命的复活.jpeg"
+            },
+            {
+                id: 8,
+                title: "震动警视厅的1200万人质",
+                episode: "第304集",
+                location: "东京塔、米花市区",
+                method: "炸弹威胁与爆炸",
+                keyClues: ["三年前的爆炸案", "炸弹犯的提示", "松田阵平的牺牲"],
+                tags: ["classic", "main-story"],
+                year: "2001",
+                description: "柯南系列中情感张力最强的案件之一。故事通过现在与三年前的双线叙事，塑造了松田阵平这个仅出现一集却深入人心的角色。松田在生命最后三秒传给佐藤美和子的短信'其实我一直喜欢你'，成为警视厅恋爱物语中最凄美的瞬间。高木涉在此案中面临与前辈相同的抉择，最终在柯南的帮助下成功拆弹，完成了对松田的传承。佐藤对松田的怀念、高木的成长、少年侦探团的勇敢，以及柯南最终识破炸弹犯诡计的精彩推理，所有元素完美融合，创造了这个难以超越的经典。",
+                // 在这里替换案件8的剧照地址
+                screenshot: "./图片/震动的警视厅.png"
+            },
+            {
+                id: 9,
+                title: "充满谜团的鸡尾酒",
+                episode: "第425集",
+                location: "酒吧、酒店",
+                method: "毒杀与伪装自杀",
+                keyClues: ["鸡尾酒配方", "贝尔摩德的介入", "茱蒂老师的身份"],
+                tags: ["main-story"],
+                year: "2003",
+                description: "黑衣组织核心成员贝尔摩德的真实身份在此案中彻底揭露——她就是著名女星莎朗·温亚德，也是'死而复生'的克莉丝·温亚德。案件通过一系列鸡尾酒相关的谋杀，展现了贝尔摩德高超的伪装能力和神秘气质。那句'A secret makes a woman woman'成为她的标志性台词。茱蒂·斯泰琳作为FBI探员的身份正式曝光，她与贝尔摩德有着杀父之仇。案件最有趣的部分是贝尔摩德对柯南和小兰的特殊态度——她称小兰为'Angel'，并多次暗中帮助他们。这种矛盾心理为后续剧情埋下了重要伏笔。",
+                // 在这里替换案件9的剧照地址
+                screenshot: "./图片/鸡尾酒.png"
+            },
+            {
+                id: 10,
+                title: "红与黑的碰撞系列",
+                episode: "第491-504集",
+                location: "医院、组织据点",
+                method: "多种暗杀与反击",
+                keyClues: ["基尔的身份", "楠田陆道之死", "FBI的行动"],
+                tags: ["main-story"],
+                year: "2008",
+                description: "这是柯南主线剧情的谍战巅峰。长达14集的系列堪称一部完整的间谍电影，讲述了FBI与黑衣组织围绕水无怜奈（基尔）展开的激烈博弈。赤井秀一的策划能力在此得到充分展现：从医院绑架到假死计划，每一步都精妙绝伦。水无怜奈作为CIA卧底的身份被揭露，她与赤井的配合天衣无缝。系列高潮是赤井秀一的'死亡'——在来叶山道被水无怜奈'射杀'，这一场景的震撼程度至今无人能及。红与黑的对决不仅是武力对抗，更是心理战、情报战和信任的考验，奠定了后续多年剧情的基础。",
+                // 在这里替换案件10的剧照地址
+                screenshot: "./图片/红与黑的碰撞.webp"
+            },
+            {
+                id: 11,
+                title: "漆黑的特快列车",
+                episode: "第701-704集",
+                location: "神秘列车",
+                method: "爆炸与暗杀计划",
+                keyClues: ["灰原哀的身份暴露", "怪盗基德介入", "贝尔摩德的行动"],
+                tags: ["main-story"],
+                year: "2013",
+                description: "灰原哀身份危机的最高潮。黑衣组织在神秘列车上布下天罗地网，准备铲除叛徒雪莉。贝尔摩德、波本、基安蒂、科恩全员出动，这是组织近年来最大规模的围捕行动。怪盗基德的介入成为最大变数——他假扮灰原哀吸引了组织火力，展现了超凡的伪装技艺。有希子和优作的登场展现了工藤夫妇的实力，而冲矢昴（赤井秀一）在关键时刻的保护令人安心。案件最精彩的是多方势力的博弈：组织要杀灰原，FBI要保护灰原，基德要搅局，工藤夫妇要协助，最终形成了一个完美的脱身计划。",
+                // 在这里替换案件11的剧照地址
+                screenshot: "./图片/特快列车.jpg"
+            },
+            {
+                id: 12,
+                title: "绯色系列",
+                episode: "第779-783集",
+                location: "工藤宅、咖啡厅",
+                method: "情报战与心理战",
+                keyClues: ["冲矢昴的身份", "安室透的过去", "世良真纯的目的"],
+                tags: ["main-story"],
+                year: "2015",
+                description: "这是身份揭秘的盛宴。冲矢昴终于摘下伪装，露出赤井秀一的真容，解答了长达数年的悬念。安室透（降谷零）作为日本公安警察卧底的身份被确认，他与赤井秀一之间复杂的恩怨情仇得到详细解释——苏格兰威士忌的死亡真相揭晓。世良真纯寻找二哥（赤井秀一）的目的也浮出水面。绯色系列不仅解决了多个重要角色的身份谜团，更展现了青山刚昌在长期连载中埋设伏笔的高超能力。每一个细节都有呼应，每一个谜团都有解答，堪称主线剧情的集大成之作。",
+                // 在这里替换案件12的剧照地址
+                screenshot: "./图片/绯色.webp"
+            },
+            {
+                id: 13,
+                title: "侦探们的夜想曲",
+                episode: "第671-674集",
+                location: "事务所、酒店",
+                method: "绑架与炸弹威胁",
+                keyClues: ["世良真初登场", "伤疤秀一再现", "安室透登场"],
+                tags: ["main-story"],
+                year: "2012",
+                description: "这是新时代的开启篇章。世良真纯、安室透（波本）、冲矢昴（赤井秀一伪装）以及'伤疤赤井'同时登场，创造了柯南系列中最复杂的角色关系网。世良的直爽性格和截拳道功夫令人印象深刻，她寻找'二哥'的目的成为新谜团。安室透作为波本初次展现其深不可测的实力与智慧。'伤疤赤井'的出现引发了关于赤井秀一生死的最大悬念。案件本身是典型的绑架推理，但真正重要的是人物关系的建立。这个系列为后续的绯色系列和朗姆篇铺平了道路，是主线剧情的重要转折点。",
+                // 在这里替换案件13的剧照地址
+                screenshot: "./图片/侦探们的夜响曲.webp"
+            },
+            {
+                id: 14,
+                title: "杀人犯 工藤新一",
+                episode: "第521-522集",
+                location: "滑雪场、别墅",
+                method: "密室毒杀",
+                keyClues: ["新一的嫌疑", "小兰的信任", "滑雪场的证据"],
+                tags: ["classic"],
+                year: "2009",
+                description: "这是新兰信任的终极考验。工藤新一被陷害为杀人犯，所有证据都指向他，连警方都开始怀疑。唯有小兰坚信不疑，那句'新一绝对不可能杀人，我比谁都清楚'展现了两人之间超越证据的信任。案件通过回忆的方式展开，讲述了新一和小兰在滑雪场遭遇的密室杀人。新一虽然被下药陷害，但凭借自己的推理能力成功洗清嫌疑。这个案件最动人的部分是小兰对新一的绝对信任，以及新一为了不辜负这份信任而拼尽全力。密室诡计本身精巧，但情感线才是这个案件真正的核心。",
+                // 在这里替换案件14的剧照地址
+                screenshot: "./图片/杀人犯工藤新一.webp"
+            },
+            {
+                id: 15,
+                title: "总局刑警恋爱物语",
+                episode: "第146-147集",
+                location: "警视厅、游乐园",
+                method: "绑架与刺杀",
+                keyClues: ["高木涉的恋情", "佐藤美和子的过去", "警察内部资料"],
+                tags: ["classic"],
+                year: "1999",
+                description: "警视厅恋爱物语的开端，也是高木涉和佐藤美和子感情线的起点。高木的笨拙与真诚，佐藤因松田阵平之死而封闭的内心，在这个案件中产生了奇妙的化学反应。案件涉及警察内部资料的泄露和针对警察的复仇，但真正吸引人的是两位刑警之间微妙的情感发展。高木为保护佐藤而受伤，佐藤为高木的勇气而动容。这个案件奠定了警视厅系列的基调：在严肃的刑事案件中，穿插着温暖的人情味和甜蜜的恋爱元素。白鸟任三郎对小林澄子的单恋也在此初次提及，为后续剧情埋下伏笔。",
+                // 在这里替换案件15的剧照地址
+                screenshot: "./图片/刑警.avif"
+            }
+        ];
+
+        // DOM元素
+        const casesGrid = document.getElementById('casesGrid');
+        const caseDetailPanel = document.getElementById('caseDetailPanel');
+        const filterTags = document.querySelectorAll('.tag');
+        
+        // 当前过滤条件
+        let currentFilter = 'all';
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCases(casesDatabase);
+            setupEventListeners();
+        });
+        
+        // 渲染案件卡片
+        function renderCases(cases) {
+            casesGrid.innerHTML = '';
+            
+            cases.forEach(caseItem => {
+                // 检查是否符合当前筛选条件
+                if (currentFilter !== 'all' && !caseItem.tags.includes(currentFilter)) {
+                    return;
+                }
+                
+                const caseCard = document.createElement('div');
+                caseCard.className = 'case-card';
+                
+                // 根据标签添加类名
+                if (caseItem.tags.includes('classic')) {
+                    caseCard.classList.add('classic');
+                }
+                if (caseItem.tags.includes('main-story')) {
+                    caseCard.classList.add('main-story');
+                }
+                
+                // 构建标签HTML
+                let tagsHtml = '';
+                if (caseItem.tags.includes('classic')) {
+                    tagsHtml += '<span class="case-tag classic">经典必看</span>';
+                }
+                if (caseItem.tags.includes('main-story')) {
+                    tagsHtml += '<span class="case-tag main-story">主线必追</span>';
+                }
+                
+                caseCard.innerHTML = `
+                    <div class="case-header">
+                        <div class="case-title">
+                            <span>${caseItem.title}</span>
+                            <span>${caseItem.year}</span>
+                        </div>
+                        <div class="case-tags">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+                    <div class="case-info">
+                        <div class="case-info-item">
+                            <div class="info-icon"><i class="fas fa-film"></i></div>
+                            <div>${caseItem.episode}</div>
+                        </div>
+                        <div class="case-info-item">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>案发地点：${caseItem.location}</div>
+                        </div>
+                        <div class="case-info-item">
+                            <div class="info-icon"><i class="fas fa-user-injured"></i></div>
+                            <div>手法：${caseItem.method.substring(0, 30)}${caseItem.method.length > 30 ? '...' : ''}</div>
+                        </div>
+                        <button class="case-details-btn" data-id="${caseItem.id}">
+                            <i class="fas fa-search"></i> 查看案件详情
+                        </button>
+                    </div>
+                `;
+                
+                casesGrid.appendChild(caseCard);
+            });
+        }
+        
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 筛选标签点击事件
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    // 更新活跃标签
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新筛选条件并重新渲染
+                    currentFilter = this.getAttribute('data-filter');
+                    renderCases(casesDatabase);
+                });
+            });
+            
+            // 委托事件监听器处理详情按钮点击
+            casesGrid.addEventListener('click', function(e) {
+                if (e.target.classList.contains('case-details-btn') || e.target.closest('.case-details-btn')) {
+                    const btn = e.target.classList.contains('case-details-btn') ? e.target : e.target.closest('.case-details-btn');
+                    const caseId = parseInt(btn.getAttribute('data-id'));
+                    showCaseDetails(caseId);
+                    
+                    // 滚动到详情面板
+                    caseDetailPanel.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+            
+            // 关闭详情面板事件
+            caseDetailPanel.addEventListener('click', function(e) {
+                if (e.target.classList.contains('close-detail') || e.target.closest('.close-detail')) {
+                    caseDetailPanel.classList.remove('active');
+                }
+            });
+        }
+        
+        // 显示案件详情
+        function showCaseDetails(caseId) {
+            const caseItem = casesDatabase.find(item => item.id === caseId);
+            if (!caseItem) return;
+            
+            // 构建标签HTML
+            let tagsHtml = '';
+            if (caseItem.tags.includes('classic')) {
+                tagsHtml += '<span class="case-tag classic">经典必看</span>';
+            }
+            if (caseItem.tags.includes('main-story')) {
+                tagsHtml += '<span class="case-tag main-story">主线必追</span>';
+            }
+            
+            // 更新详情面板内容
+            caseDetailPanel.innerHTML = `
+                <div class="detail-header">
+                    <div>
+                        <h3 class="detail-title">${caseItem.title}</h3>
+                        <div class="case-tags">
+                            ${tagsHtml}
+                            <span style="margin-left: 10px; color: var(--text-light);">${caseItem.episode} · ${caseItem.year}</span>
+                        </div>
+                    </div>
+                    <button class="close-detail">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="detail-content">
+                    <div>
+                        <!-- 案件剧照 -->
+                        <img src="${caseItem.screenshot}" alt="${caseItem.title}剧照" class="case-screenshot">
+                        <div style="margin-top: 1rem; text-align: center; color: var(--text-light); font-size: 0.9rem;">
+                            ${caseItem.title}剧照
+                        </div>
+                    </div>
+                    
+                    <div class="case-description">
+                        <h4>案件详细介绍</h4>
+                        <p><strong>案发地点：</strong>${caseItem.location}</p>
+                        <p><strong>作案手法：</strong>${caseItem.method}</p>
+                        <p><strong>关键线索：</strong>${caseItem.keyClues.join('、')}</p>
+                        <p>${caseItem.description}</p>
+                    </div>
+                </div>
+            `;
+            
+            // 显示详情面板
+            caseDetailPanel.classList.add('active');
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
